@@ -1,0 +1,27 @@
+{% extends "secret_santa/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <h1>Party Details</h1>
+    <p>Here you can fill in the details for your secret santa party!</p>
+    <form method="POST">
+        {% csrf_token %}
+        <!--<div class="mb-3">
+            <label for="party_name" class="form-label">Party Name</label>
+            <input type="text" class="form-control" id="party_name" name="party_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="party_date" class="form-label">Party Date</label>
+            <input type="date" class="form-control" id="party_date" name="party_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="party_time" class="form-label">Party Time</label>
+            <input type="time" class="form-control" id="party_time" name="party_time" required>
+        </div>
+        <div class="mb-3">
+            <label for="party_location" class="form-label">Party Location</label>
+            <input type="text" class="form-control" id="party_location" name="party_location" required>
+        </div>-->
+        {{form|crispy}}
+        <button type="submit" class="btn btn-primary">Save Details</button>
+    </form>
+{% endblock %}

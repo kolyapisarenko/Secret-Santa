@@ -1,0 +1,41 @@
+{% extends "secret_santa/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+        <h1>Add users for the party!</h1>
+        <p>Or just import a CSV file which must contain columns for 'Full Name' and 'Email address'</p>
+        <p>Note: You could generate a list of participants with my Faker script</p>
+        <form method="POST">
+            {% csrf_token %}
+            {{ formset.management_form }}
+            <div id="form-container">
+                {% for form in formset %}
+                    <div class="form-row">
+                        {{form|crispy}}
+                    </div>
+                {% endfor %}
+            </div>
+            <!--<div class="mb-3">
+                <label for="full_name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for ="gift_idea" class="form-label">Gift Idea</label>
+                <input type="text" class="form-control" id="gift_idea" name="gift_idea" required>
+            </div>
+            <div class="mb-3">
+                <label for="csv_file" class="form-label">Import CSV</label>
+                <input type="file" class="form-control" id="csv_file" name="csv_file" accept=".csv">
+            </div>-->
+            <button type="button" id="add-form-btn">+</button>
+            <button type="submit" class="btn btn-primary">Add User</button>
+        </form>
+        <template id="empty-form-template">
+            <div class="form-row">
+                {{formset.empty_form|crispy}}
+            </div>
+        </template>
+{% endblock %}

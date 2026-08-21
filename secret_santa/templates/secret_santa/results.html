@@ -1,0 +1,35 @@
+{% extends "secret_santa/base.html" %}
+{% block content %}
+    <div class="mb-4">
+        <h3>Party Info</h3>
+        <ul>
+            {% for key, value in party_details.party_info.items %}
+                <li><strong>{{ key }}</strong> {{ value }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <table class="table table-bordered"> 
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Gift Ideas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in party_details.participants %}
+                <tr>
+                    <td>{{ item.full_name }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>
+                        <ul>
+                            {% for gift in item.gift_ideas %}
+                                <li>{{ gift }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
