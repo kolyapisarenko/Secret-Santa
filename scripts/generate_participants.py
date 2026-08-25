@@ -30,9 +30,12 @@ def generate_wishlist(number=3):
         lambda: f"Gift card for {fake.company()}",
         lambda: f"Headphones with {fake.color_name()} color"
     ]
-
-    return fake.random_elements(elements=gift_ideas, length=number, unique=True)
-
+    chosen_generators = fake.random_elements(elements=gift_ideas, length=number, unique=True)
+    
+    ideas_list = [gen() for gen in chosen_generators]
+    
+    return ", ".join(ideas_list)
+    
 def save_to_csv(participants, filename='participants.csv'):
     SAVE_PATH.mkdir(parents=True, exist_ok=True)
     file_path = SAVE_PATH / filename
