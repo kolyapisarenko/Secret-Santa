@@ -1,21 +1,24 @@
 from django import forms
 from .models import Participant, PartyInfo
 
-class ParticipantForm(forms.ModelForm):
+class ParticipantForm(forms.Form):
     full_name = forms.CharField(max_length=70, required=True)
     email = forms.EmailField(max_length=254, required=True)
-    gift_ideas = forms.JSONField(required=False)
+    gift_ideas = forms.CharField(
+        label="Gift ideas", 
+        widget=forms.Textarea(attrs={'rows': 2}), 
+        required=False
+    )
+    
+class UploadParticipantForm(forms.Form):
+    upload_file = forms.FileField(label="Upload file")
 
-    class Meta:
-        model = Participant
-        fields = ['full_name', 'email', 'gift_ideas']
+class GenerateParticipantForm(forms.Form):
+    number = forms.IntegerField()
 
-class PartyInfoForm(forms.ModelForm):
+class PartyInfoForm(forms.Form):
     party_name = forms.CharField(max_length=100, required=True)
+    party_host_email = forms.EmailField(max_length=254, required=True)
     party_date = forms.DateField(required=True, widget=forms.SelectDateWidget)
     party_time = forms.TimeField(required=True, widget=forms.TimeInput(format='%H:%M'))
     party_location = forms.CharField(max_length=200, required=True)
-
-    class Meta:
-        model = PartyInfo
-        fields = ['party_name', 'party_date', 'party_time', 'party_location']
