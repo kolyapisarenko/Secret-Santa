@@ -11,19 +11,23 @@
     <table class="table table-bordered"> 
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Gift Ideas</th>
+                <th>Giver name</th>
+                <th>Giver email</th>
+                <th>Receiver name</th>
+                <th>Receiver email</th>
+                <th>Receiver wishlist</th>
             </tr>
         </thead>
         <tbody>
             {% for item in party_details.participants %}
                 <tr>
-                    <td>{{ item.full_name }}</td>
-                    <td>{{ item.email }}</td>
+                    <td>{{ item.giver }}</td>
+                    <td>{{ item.giver_email }}</td>
+                    <td>{{ item.receiver }}</td>
+                    <td>{{ item.receiver_email }}</td>
                     <td>
                         <ul>
-                            {% for gift in item.gift_ideas %}
+                            {% for gift in item.receiver_wishlist %}
                                 <li>{{ gift }}</li>
                             {% endfor %}
                         </ul>

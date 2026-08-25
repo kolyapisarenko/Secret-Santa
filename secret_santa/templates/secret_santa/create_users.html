@@ -1,41 +1,78 @@
 {% extends "secret_santa/base.html" %}
 {% load crispy_forms_tags %}
+
 {% block content %}
-        <h1>Add users for the party!</h1>
-        <p>Or just import a CSV file which must contain columns for 'Full Name' and 'Email address'</p>
-        <p>Note: You could generate a list of participants with my Faker script</p>
-        <form method="POST">
-            {% csrf_token %}
-            {{ formset.management_form }}
-            <div id="form-container">
-                {% for form in formset %}
-                    <div class="form-row">
-                        {{form|crispy}}
-                    </div>
-                {% endfor %}
-            </div>
-            <!--<div class="mb-3">
-                <label for="full_name" class="form-label">Full Name</label>
-                <input type="text" class="form-control" id="full_name" name="full_name" required>
-            </div>
-            <div class="mb-3">
-                <label for="email" class="form-label">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" required>
-            </div>
-            <div class="mb-3">
-                <label for ="gift_idea" class="form-label">Gift Idea</label>
-                <input type="text" class="form-control" id="gift_idea" name="gift_idea" required>
-            </div>
-            <div class="mb-3">
-                <label for="csv_file" class="form-label">Import CSV</label>
-                <input type="file" class="form-control" id="csv_file" name="csv_file" accept=".csv">
-            </div>-->
-            <button type="button" id="add-form-btn">+</button>
-            <button type="submit" class="btn btn-primary">Add User</button>
-        </form>
-        <template id="empty-form-template">
-            <div class="form-row">
-                {{formset.empty_form|crispy}}
-            </div>
-        </template>
+<div class="container my-4" style="max-width: 700px;">
+    
+    {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="card shadow-sm p-4">
+        
+        <div class="btn-group w-100 mb-4" role="group" aria-label="Choose participants input mode">
+            <input type="radio" class="btn-check" name="mode-toggle" id="mode1" autocomplete="off" checked>
+            <label class="btn btn-outline-primary" for="mode1">Manual</label>
+
+            <input type="radio" class="btn-check" name="mode-toggle" id="mode2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="mode2">Upload file</label>
+
+            <input type="radio" class="btn-check" name="mode-toggle" id="mode3" autocomplete="off">
+            <label class="btn btn-outline-primary" for="mode3">Generate participants</label>
+        </div>
+
+        <div class="mode-content active" id="content-mode1">
+            <form method="POST">
+                {% csrf_token %}
+                {{ formset.management_form }}
+                <div id="form-container">
+                    {% for form in formset %}
+                        <div class="form-row mb-3">
+                            {{ form|crispy }}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="d-flex gap-2 mt-3">
+                    <button type="button" id="add-form-btn" class="btn btn-outline-secondary">+</button>
+                    <button type="submit" class="btn btn-primary w-100" name="manual-input">Add Users</button>
+                </div>
+            </form>
+
+            <template id="empty-form-template">
+                <div class="form-row mb-3">
+                    {{ formset.empty_form|crispy }}
+                </div>
+            </template>
+        </div>
+
+        <div class="mode-content" id="content-mode2">
+            <p class="text-muted">Upload a CSV file containing participant details.</p>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ file_form|crispy }}
+                <p class="text-muted small mt-2">
+                    Required CSV columns: <code>full_name</code>, <code>email</code>.
+                </p>
+                <button type="submit" class="btn btn-primary w-100 mt-3" name="file_input">Upload & Proceed</button>
+            </form>
+        </div>
+
+        <div class="mode-content" id="content-mode3">
+            <p class="text-muted">Generate random participants for testing using Faker script.</p>
+            <form method="POST">
+                {% csrf_token %}
+                {{ generation_form|crispy }}
+                <button type="submit" class="btn btn-success w-100 mt-3" name="generate_input">Generate & Add</button>
+            </form>
+        </div>
+
+    </div>
+</div>
 {% endblock %}
