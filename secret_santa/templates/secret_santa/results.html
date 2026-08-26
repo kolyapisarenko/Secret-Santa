@@ -1,39 +1,59 @@
 {% extends "secret_santa/base.html" %}
+
 {% block content %}
-    <div class="mb-4">
-        <h3>Party Info</h3>
-        <ul>
-            {% for key, value in party_details.party_info.items %}
-                <li><strong>{{ key }}</strong> {{ value }}</li>
-            {% endfor %}
-        </ul>
+<div class="container" style="max-width: 850px;">
+    
+    <div class="alert alert-success border-0 shadow-sm rounded-4 p-4 mb-4 text-center">
+        <h3 class="fw-bold mb-1">Emails Sent Successfully! ✉️🎉</h3>
+        <p class="mb-0 text-secondary">Secret Santa assignments have been distributed to all participants via email.</p>
     </div>
-    <table class="table table-bordered"> 
-        <thead>
-            <tr>
-                <th>Giver name</th>
-                <th>Giver email</th>
-                <th>Receiver name</th>
-                <th>Receiver email</th>
-                <th>Receiver wishlist</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in party_details.participants %}
-                <tr>
-                    <td>{{ item.giver }}</td>
-                    <td>{{ item.giver_email }}</td>
-                    <td>{{ item.receiver }}</td>
-                    <td>{{ item.receiver_email }}</td>
-                    <td>
-                        <ul>
-                            {% for gift in item.receiver_wishlist %}
-                                <li>{{ gift }}</li>
-                            {% endfor %}
-                        </ul>
-                    </td>
-                </tr>
+
+    <div class="party-info-box p-4 mb-4 shadow-sm">
+        <h5 class="fw-bold text-dark mb-3">📍 Party Summary</h5>
+        <div class="row g-2">
+            {% for key, value in party_details.party_info.items %}
+                <div class="col-sm-6">
+                    <span class="text-muted">{{ key }}:</span> 
+                    <strong class="text-dark">{{ value }}</strong>
+                </div>
             {% endfor %}
-        </tbody>
-    </table>
+        </div>
+    </div>
+
+    <h4 class="fw-bold mb-3 text-secondary">Secret Pairs & Wishlists 🎁</h4>
+    <div class="vstack gap-3 mb-5">
+        {% for item in party_details.participants %}
+            <div class="card result-card p-3 shadow-sm">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+                    <div>
+                        <span class="badge bg-danger rounded-pill px-3 py-2 fs-6">Santa 🎅</span>
+                        <strong class="fs-5 ms-2">{{ item.giver }}</strong> 
+                        <span class="text-muted small">({{ item.giver_email }})</span>
+                    </div>
+                    <div class="text-md-end">
+                        <span class="text-muted">Gives a gift to ➔ </span>
+                        <strong class="fs-5 text-primary">{{ item.receiver }}</strong>
+                    </div>
+                </div>
+
+                <div class="border-top pt-2 mt-2">
+                    <small class="text-muted d-block mb-1">Receiver's Wishlist:</small>
+                    {% if item.receiver_wishlist %}
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for gift in item.receiver_wishlist %}
+                                <span class="wishlist-badge">✨ {{ gift }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <span class="text-muted italic small">No specific wishlist provided.</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mb-4">
+        <a href="{% url 'secret_santa-create-users' %}" class="btn btn-outline-primary px-4 fw-bold">Organize Another Party 🔄</a>
+    </div>
+</div>
 {% endblock %}

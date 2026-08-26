@@ -1,5 +1,4 @@
 from django import forms
-from .models import Participant, PartyInfo
 
 class ParticipantForm(forms.Form):
     full_name = forms.CharField(max_length=70, required=True)

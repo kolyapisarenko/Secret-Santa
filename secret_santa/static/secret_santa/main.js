@@ -7,7 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (addBtn && totalFormInput && container && template) {
         addBtn.addEventListener('click', () => {
             const currentFormIndex = parseInt(totalFormInput.value, 10);
-            const newFormHtml = template.innerHTML.replace(/__prefix__/g, currentFormIndex);
+            
+            const newFormHtml = template.innerHTML
+                .replace(/__prefix__/g, currentFormIndex)
+                .replace(/__prefix_num__/g, currentFormIndex + 1);
+
             container.insertAdjacentHTML('beforeend', newFormHtml);
             totalFormInput.value = currentFormIndex + 1;
         });

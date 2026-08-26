@@ -2,74 +2,87 @@
 {% load crispy_forms_tags %}
 
 {% block content %}
-<div class="container my-4" style="max-width: 700px;">
+<div class="container" style="max-width: 750px;">
     
-    {% if messages %}
-        <div class="mb-3">
+    <div class="container p-0 mb-3">
+        {% if messages %}
             {% for message in messages %}
-                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
                     {{ message }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             {% endfor %}
-        </div>
-    {% endif %}
+        {% endif %}
+    </div>
 
     <div class="card shadow-sm p-4">
+        <h4 class="fw-bold mb-3 text-center text-secondary">Step 1. Add Participants 👥</h4>
         
         <div class="btn-group w-100 mb-4" role="group" aria-label="Choose participants input mode">
             <input type="radio" class="btn-check" name="mode-toggle" id="mode1" autocomplete="off" checked>
-            <label class="btn btn-outline-primary" for="mode1">Manual</label>
+            <label class="btn btn-outline-primary py-2" for="mode1">✍️ Manual Input</label>
 
             <input type="radio" class="btn-check" name="mode-toggle" id="mode2" autocomplete="off">
-            <label class="btn btn-outline-primary" for="mode2">Upload file</label>
+            <label class="btn btn-outline-primary py-2" for="mode2">📁 Upload File</label>
 
             <input type="radio" class="btn-check" name="mode-toggle" id="mode3" autocomplete="off">
-            <label class="btn btn-outline-primary" for="mode3">Generate participants</label>
+            <label class="btn btn-outline-primary py-2" for="mode3">🎲 Generate Random</label>
         </div>
 
         <div class="mode-content active" id="content-mode1">
             <form method="POST">
                 {% csrf_token %}
                 {{ formset.management_form }}
-                <div id="form-container">
+                
+                <div id="form-container" class="vstack gap-3">
                     {% for form in formset %}
-                        <div class="form-row mb-3">
-                            {{ form|crispy }}
+                        <div class="card participant-card shadow-sm">
+                            <div class="card-header d-flex justify-content-between align-items-center py-2">
+                                <span>🎈 Participant #<span class="participant-number">{{ forloop.counter }}</span></span>
+                            </div>
+                            <div class="card-body pb-2">
+                                {{ form|crispy }}
+                            </div>
                         </div>
                     {% endfor %}
                 </div>
-                <div class="d-flex gap-2 mt-3">
-                    <button type="button" id="add-form-btn" class="btn btn-outline-secondary">+</button>
-                    <button type="submit" class="btn btn-primary w-100" name="manual-input">Add Users</button>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="button" id="add-form-btn" class="btn btn-outline-secondary px-3 fw-bold" title="Add another participant">+</button>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold fs-5" name="manual-input">Continue ➔</button>
                 </div>
             </form>
 
             <template id="empty-form-template">
-                <div class="form-row mb-3">
-                    {{ formset.empty_form|crispy }}
+                <div class="card participant-card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center py-2">
+                        <span>🎈 Participant #<span class="participant-number">__prefix_num__</span></span>
+                    </div>
+                    <div class="card-body pb-2">
+                        {{ formset.empty_form|crispy }}
+                    </div>
                 </div>
             </template>
         </div>
 
         <div class="mode-content" id="content-mode2">
-            <p class="text-muted">Upload a CSV file containing participant details.</p>
+            <p class="text-muted">Upload a CSV file with your party guests details.</p>
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ file_form|crispy }}
                 <p class="text-muted small mt-2">
-                    Required CSV columns: <code>full_name</code>, <code>email</code>.
+                    Required CSV columns: <code>full_name</code>, <code>email</code> (optional: <code>gift_ideas</code>).
                 </p>
-                <button type="submit" class="btn btn-primary w-100 mt-3" name="file_input">Upload & Proceed</button>
+                <button type="submit" class="btn btn-primary w-100 mt-3 fw-bold fs-5" name="file_input">Upload & Proceed ➔</button>
             </form>
         </div>
 
         <div class="mode-content" id="content-mode3">
-            <p class="text-muted">Generate random participants for testing using Faker script.</p>
+            <p class="text-muted">Quickly generate fake participants for instant testing.</p>
             <form method="POST">
                 {% csrf_token %}
                 {{ generation_form|crispy }}
-                <button type="submit" class="btn btn-success w-100 mt-3" name="generate_input">Generate & Add</button>
+                <button type="submit" class="btn btn-success w-100 mt-3 fw-bold fs-5" name="generate_input">Generate Participants 🎲</button>
             </form>
         </div>
 
